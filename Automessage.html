@@ -629,12 +629,8 @@
           <td><strong>${totalSizes}ml</strong></td><td>--</td><td><strong>${totalPrice.toFixed(2)}</strong></td><td>--</td></tr>`;
         tableHTML += "</table>";
 
-        const shippingOptions = [
-          0,
-          ...Array.from({ length: 60 }, (_, i) => (i + 1) * 10),
-        ]
-          .map((f) => `<option value="${f}">${f} EGP</option>`)
-          .join("");
+        const prevShippingFee =
+          document.getElementById("shippingFee")?.value || 0;
         const deliveryOptions = Array.from({ length: 15 }, (_, i) => i + 1)
           .map((d) => `<option value="${d}">${d} days</option>`)
           .join("");
@@ -651,7 +647,7 @@
           ${tableHTML}
           <div class="total-section">
             <div><label>Shipping Fee: </label>
-              <select id="shippingFee" onchange="updateTotal()">${shippingOptions}</select></div>
+              <input type="number" id="shippingFee" min="0" step="any" value="${prevShippingFee}" oninput="updateTotal()" placeholder="0" style="width: 120px; padding: 6px; border: 1px solid #ccc; border-radius: 5px; background: #fff; text-align: left;" /> EGP</div>
             <div><label>Estimated Delivery: </label>
               <select id="deliveryTime">${deliveryOptions}</select></div>
             <div>
@@ -796,12 +792,8 @@
           <td><strong>${totalSizes}ml</strong></td><td>--</td><td><strong>${totalPrice.toFixed(2)}</strong></td><td>--</td></tr>`;
         tableHTML += "</table>";
 
-        const shippingOptions = [
-          0,
-          ...Array.from({ length: 60 }, (_, i) => (i + 1) * 10),
-        ]
-          .map((f) => `<option value="${f}">${f} EGP</option>`)
-          .join("");
+        const prevShippingFee =
+          document.getElementById("shippingFee")?.value || 0;
         const deliveryOptions = Array.from({ length: 15 }, (_, i) => i + 1)
           .map((d) => `<option value="${d}">${d} days</option>`)
           .join("");
@@ -818,7 +810,7 @@
           ${tableHTML}
           <div class="total-section">
             <div><label>Shipping Fee: </label>
-              <select id="shippingFee" onchange="updateTotal()">${shippingOptions}</select></div>
+              <input type="number" id="shippingFee" min="0" step="any" value="${prevShippingFee}" oninput="updateTotal()" placeholder="0" style="width: 120px; padding: 6px; border: 1px solid #ccc; border-radius: 5px; background: #fff; text-align: left;" /> EGP</div>
             <div><label>Estimated Delivery: </label>
               <select id="deliveryTime">${deliveryOptions}</select></div>
             <div>
